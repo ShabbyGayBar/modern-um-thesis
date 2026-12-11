@@ -186,9 +186,9 @@
   /////////////////////////
   v(10cm - 2.5cm) // 10 cm below top of page, accounting for page margin
   if lang == "pt" {
-    [#date.year() por\ #format-name(info.author-pt)]
+    [Author's right #date.year() por\ #format-name(info.author-pt)]
   } else {
-    [#date.year() by\ #format-name(info.author-en)]
+    [Author's right #date.year() by\ #format-name(info.author-en)]
   }
 
   pagebreak()
