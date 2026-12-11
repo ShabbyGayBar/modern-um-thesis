@@ -125,6 +125,7 @@
         doctype: doctype,
         lang: lang,
         double-sided: double-sided,
+        print: print,
       )
     },
     appendix: (..args) => {

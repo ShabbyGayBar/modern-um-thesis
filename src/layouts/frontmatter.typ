@@ -20,6 +20,7 @@
     footer: context {
       if counter(page).get().first() == 1 { none } else { h(1fr) + counter(page).display() + h(1fr) }
     },
+    footer-descent: 32pt - 1em,
   ) if doctype == "master"
   // Omit numbering for first level headings
   set heading(numbering: none, supplement: none)

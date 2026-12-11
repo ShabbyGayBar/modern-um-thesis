@@ -45,11 +45,11 @@
     }
   } else if doctype == "master" {
     if not print {
-      (top: 1.5in + 22pt, bottom: 1in, left: 1in, right: 1in)
+      (top: 1in, bottom: 1.5in, left: 1in, right: 1in)
     } else if double-sided {
-      (top: 1.5in + 22pt, bottom: 1in, inside: 1.5in, outside: 1in)
+      (top: 1in, bottom: 1.5in, inside: 1.5in, outside: 1in)
     } else {
-      (top: 1.5in + 22pt, bottom: 1.71in, left: 1.5in, right: 1in)
+      (top: 1in, bottom: 1.5in, left: 1.5in, right: 1in)
     }
   } else if doctype == "bachelor" {
     if not print {

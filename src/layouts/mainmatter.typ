@@ -21,6 +21,10 @@
   ///
   /// -> bool
   double-sided: true,
+  /// Add margins to the binding side for printing.
+  ///
+  /// -> bool
+  print: true,
   /// -> content
   body,
 ) = {
@@ -34,10 +38,17 @@
   counter(heading).update(0)
   // Page number at center top, omitted at chapter/bib/appendix pages
   set page(
+    margin: if not print {
+      (top: 1.5in, bottom: 1in, left: 1in, right: 1in)
+    } else if double-sided {
+      (top: 1.5in, bottom: 1in, inside: 1.5in, outside: 1in)
+    } else {
+      (top: 1.5in, bottom: 1in, left: 1.5in, right: 1in)
+    },
     header: context {
       if is-chapter-page() { none } else { h(1fr) + counter(page).display() + h(1fr) }
-      v(8pt)
     },
+    header-ascent: 36pt - 1em,
     footer: none,
     numbering: none,
   ) if doctype == "master"
