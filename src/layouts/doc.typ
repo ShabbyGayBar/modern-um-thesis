@@ -119,9 +119,9 @@
   // Place table and algorithm captions above
   show figure.where(kind: table): set figure.caption(position: top)
   show figure.where(kind: "algorithm"): set figure.caption(position: top)
-  // Allow figures to break across pages
-  show figure: set block(breakable: true)
-  // Make images sticky to avoid splitting
+  // Tables may span pages. Other figures are intended to fit on one page.
+  show figure.where(kind: table): set block(breakable: true)
+  // Keep image figures with the following block.
   show figure.where(kind: image): set block(sticky: true)
 
   // Table settings
@@ -129,6 +129,32 @@
   set table(stroke: none)
   // Decrease spacing in table contents
   show table: set par(leading: 0.15em, spacing: 0.66em)
+
+  show figure.where(kind: table): it => {
+    if doctype != "master" or it.caption == none or it.numbering == none {
+      return it
+    }
+    show figure.caption: set block(sticky: true)
+    // Repeat a continuation label without changing the native table or adding a figure counter entry.
+    show table: table-body => grid(
+      columns: (1fr,),
+      inset: 0pt,
+      gutter: 0pt,
+      stroke: none,
+      fill: none,
+      grid.header(repeat: true, grid.cell(align: center, context {
+        let origin = it.location()
+        if here().page() > origin.page() {
+          let tables = counter(figure.where(kind: table))
+          let number = tables.display(it.numbering, at: origin)
+          strong[#it.supplement~#number (continued)]
+          v(it.gap)
+        }
+      })),
+      grid.cell(breakable: true, table-body),
+    )
+    it
+  }
 
   // List settings
 
