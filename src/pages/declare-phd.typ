@@ -16,10 +16,7 @@
   /// -> bool
   double-sided: true,
 ) = {
-  pagebreak(
-    weak: true,
-    to: if double-sided { "odd" },
-  )
+  pagebreak(weak: true)
 
   // if anonymous {
   //   return
