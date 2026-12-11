@@ -17,5 +17,5 @@ exclude = [
 
 [template]
 path = "template"
-entrypoint = "main.typ"
+entrypoint = "thesis-master.typ"
 thumbnail = "thumbnail.png"

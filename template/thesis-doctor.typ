@@ -29,7 +29,7 @@
   outline-table,
   outline-table-image,
 ) = documentclass(
-  doctype: "master",
+  doctype: "doctor",
   date: datetime.today(),
   lang: "en",
   double-sided: true,
@@ -65,14 +65,7 @@
 
 #cover()
 
-// Move declaration to front matter for doctoral thesis
-#declare(
-  // date: datetime.today()
-  // address: none, // For master thesis
-  // telephone: none, // For master thesis
-  // fax: none, // For master thesis
-  // email: none, // For master thesis
-)
+#show: frontmatter
 
 #abstract(
   keywords: ("thesis", "format", "standardization", "template", "Typst", "University of Macau"),
@@ -84,17 +77,19 @@
   All abstracts must not exceed 350 words or 35 lines (this requirement is inline with the requirement of Dissertation Abstracts International so that your abstract could be published in full there if necessary).
 
   It is requested by the publisher that the Abstract not include formulas, diagrams, or symbols. Should a formula, diagram, or symbol be essential to the text in the Abstract, it may not be handwritten. If Greek letters of the alphabet are to be used, they must be clearly inscribed.
-] // Move abstract to front matter for doctoral thesis
+]
 
-#show: frontmatter
+#declare(
+  date: datetime.today(),
+)
 
 #outline()
 
-#outline-image() // List of Figures
+#outline-table-image() // List of Tables and Figures
 
-#outline-table() // List of Tables
+// #outline-image() // List of Figures
 
-// #outline-table-image() // List of Tables and Figures
+// #outline-table() // List of Tables
 
 #show: mainmatter
 
