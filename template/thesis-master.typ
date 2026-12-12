@@ -95,6 +95,8 @@
 
 // #outline-table-image() // List of Tables and Figures
 
+#heading(outlined: false)[Acknowledgments]
+
 #show: mainmatter
 
 #show: codly-init.with()
@@ -501,3 +503,5 @@ The `fletcher` package provides support for creating diagrams with arrows, inclu
   },
   caption: [State diagram],
 ) <fig:state-diagram>
+
+#heading(numbering: none, outlined: false)[Vita of Author]
